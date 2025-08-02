@@ -1,0 +1,876 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.12.4 on win32)" generated="2025-08-02T10:32:09.749840" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\ohkas\OneDrive\Bureau\ISI\M1GL\QA_TEST\Examen\qa-looma-2025\lab1\tests">
+<suite id="s1-s1" name="Test Carts" source="C:\Users\ohkas\OneDrive\Bureau\ISI\M1GL\QA_TEST\Examen\qa-looma-2025\lab1\tests\test_carts.robot">
+<test id="s1-s1-t1" name="Insérer un panier valide" line="7">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.380100" elapsed="0.050981"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.432594" elapsed="0.001012"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.437676" level="INFO">${produit1} = {'productId': 'prodid1', 'quantity': '4'}</msg>
+<var>${produit1}</var>
+<arg>productId=prodid1</arg>
+<arg>quantity=4</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.434619" elapsed="0.003057"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.440759" level="INFO">${produit2} = {'productId': 'prodid2', 'quantity': '1'}</msg>
+<var>${produit2}</var>
+<arg>productId=prodid2</arg>
+<arg>quantity=1</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.438694" elapsed="0.002065"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.444823" level="INFO">@{listeProduits} = [ {'productId': 'prodid1', 'quantity': '4'} | {'productId': 'prodid2', 'quantity': '1'} ]</msg>
+<var>@{listeProduits}</var>
+<arg>${produit1}</arg>
+<arg>${produit2}</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.443239" elapsed="0.001584"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.448821" level="INFO">${panier} = {'userId': 'utilisateur123', 'date': '2020-03-02T00:00:00.000Z', 'products': [{'productId': 'prodid1', 'quantity': '4'}, {'productId': 'prodid2', 'quantity': '1'}]}</msg>
+<var>${panier}</var>
+<arg>userId=utilisateur123</arg>
+<arg>date=2020-03-02T00:00:00.000Z</arg>
+<arg>products=${listeProduits}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.446747" elapsed="0.002074"/>
+</kw>
+<kw name="Insert Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.480542" level="INFO">${id_insere} = 688de92af3ca3894b92d88e5</msg>
+<var>${id_insere}</var>
+<arg>${COLL_CARTS}</arg>
+<arg>${panier}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.450027" elapsed="0.030515"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.483062" level="INFO">Argument types are:
+&lt;class 'bson.objectid.ObjectId'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${id_insere}</arg>
+<arg>None</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.481548" elapsed="0.002024"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.376927" elapsed="0.107672"/>
+</test>
+<test id="s1-s1-t2" name="Lire un panier existant" line="20">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.494323" elapsed="0.009798"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.504121" elapsed="0.001009"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.507154" level="INFO">${recherche} = {'userId': 'utilisateur123'}</msg>
+<var>${recherche}</var>
+<arg>userId=utilisateur123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.505130" elapsed="0.002024"/>
+</kw>
+<kw name="Find One Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.518925" level="INFO">${resultat} = {'_id': ObjectId('688de92af3ca3894b92d88e5'), 'userId': 'utilisateur123', 'date': '2020-03-02T00:00:00.000Z', 'products': [{'productId': 'prodid1', 'quantity': '4'}, {'productId': 'prodid2', 'quantity...</msg>
+<var>${resultat}</var>
+<arg>${COLL_CARTS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.508181" elapsed="0.010744"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.519923" level="INFO">Argument types are:
+&lt;class 'dict'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resultat}</arg>
+<arg>None</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.518925" elapsed="0.000998"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.488158" elapsed="0.031765"/>
+</test>
+<test id="s1-s1-t3" name="Lire un panier inexistant" line="27">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.521917" elapsed="0.008357"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.530274" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.531479" level="INFO">${recherche} = {'userId': 'utilisateur_inconnu'}</msg>
+<var>${recherche}</var>
+<arg>userId=utilisateur_inconnu</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.531479" elapsed="0.000000"/>
+</kw>
+<kw name="Find One Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.539093" level="INFO">${resultat} = None</msg>
+<var>${resultat}</var>
+<arg>${COLL_CARTS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.532798" elapsed="0.006295"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${resultat}</arg>
+<arg>${NONE}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.539093" elapsed="0.002034"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.521917" elapsed="0.019210"/>
+</test>
+<test id="s1-s1-t4" name="Mettre à jour la date d’un panier existant" line="34">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.545733" elapsed="0.003391"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.549124" elapsed="0.001289"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.550413" level="INFO">${recherche} = {'userId': 'utilisateur123'}</msg>
+<var>${recherche}</var>
+<arg>userId=utilisateur123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.550413" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.551553" level="INFO">${mise_a_jour} = {'date': '2021-01-01T00:00:00.000Z'}</msg>
+<var>${mise_a_jour}</var>
+<arg>date=2021-01-01T00:00:00.000Z</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.551553" elapsed="0.000000"/>
+</kw>
+<kw name="Update Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.563002" level="INFO">${nb_mis_a_jour} = 1</msg>
+<var>${nb_mis_a_jour}</var>
+<arg>${COLL_CARTS}</arg>
+<arg>${recherche}</arg>
+<arg>${mise_a_jour}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.552757" elapsed="0.010245"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.563999" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${nb_mis_a_jour}</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.563002" elapsed="0.000997"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.543697" elapsed="0.020302"/>
+</test>
+<test id="s1-s1-t5" name="Essayer de mettre à jour un panier inexistant" line="42">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.566991" elapsed="0.004604"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.573046" elapsed="0.000998"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.575577" level="INFO">${recherche} = {'userId': 'utilisateur_inexistant'}</msg>
+<var>${recherche}</var>
+<arg>userId=utilisateur_inexistant</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.574553" elapsed="0.001024"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.577116" level="INFO">${mise_a_jour} = {'date': '2022-01-01T00:00:00.000Z'}</msg>
+<var>${mise_a_jour}</var>
+<arg>date=2022-01-01T00:00:00.000Z</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.576591" elapsed="0.000525"/>
+</kw>
+<kw name="Update Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.585033" level="INFO">${nb_mis_a_jour} = 0</msg>
+<var>${nb_mis_a_jour}</var>
+<arg>${COLL_CARTS}</arg>
+<arg>${recherche}</arg>
+<arg>${mise_a_jour}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.578377" elapsed="0.006656"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.586543" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${nb_mis_a_jour}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.585033" elapsed="0.001510"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.565994" elapsed="0.021070"/>
+</test>
+<test id="s1-s1-t6" name="Supprimer un panier existant" line="50">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.592618" elapsed="0.006009"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.598627" elapsed="0.001010"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.599637" level="INFO">${recherche} = {'userId': 'utilisateur123'}</msg>
+<var>${recherche}</var>
+<arg>userId=utilisateur123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.599637" elapsed="0.000000"/>
+</kw>
+<kw name="Delete Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.610439" level="INFO">${nb_supprimes} = 1</msg>
+<var>${nb_supprimes}</var>
+<arg>${COLL_CARTS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.600649" elapsed="0.009790"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.613174" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${nb_supprimes}</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.612514" elapsed="0.000660"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.588435" elapsed="0.024739"/>
+</test>
+<test id="s1-s1-t7" name="Essayer de supprimer un panier inexistant" line="57">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.616759" elapsed="0.003236"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.619995" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.621160" level="INFO">${recherche} = {'userId': 'utilisateur_inexistant'}</msg>
+<var>${recherche}</var>
+<arg>userId=utilisateur_inexistant</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.621160" elapsed="0.001154"/>
+</kw>
+<kw name="Delete Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.632075" level="INFO">${nb_supprimes} = 0</msg>
+<var>${nb_supprimes}</var>
+<arg>${COLL_CARTS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.622314" elapsed="0.009761"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.633327" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${nb_supprimes}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.633327" elapsed="0.001009"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.614760" elapsed="0.019576"/>
+</test>
+<status status="PASS" start="2025-08-02T10:32:09.903897" elapsed="0.731702"/>
+</suite>
+<suite id="s1-s2" name="Test Products" source="C:\Users\ohkas\OneDrive\Bureau\ISI\M1GL\QA_TEST\Examen\qa-looma-2025\lab1\tests\test_products.robot">
+<test id="s1-s2-t1" name="Insérer un produit valide" line="7">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.649303" elapsed="0.004315"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.653618" elapsed="0.001146"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.655823" level="INFO">${produit} = {'title': 'Fjallraven Backpack', 'price': '109.95', 'category': "men's clothing"}</msg>
+<var>${produit}</var>
+<arg>title=Fjallraven Backpack</arg>
+<arg>price=109.95</arg>
+<arg>category=men's clothing</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.654764" elapsed="0.001059"/>
+</kw>
+<kw name="Insert Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.666001" level="INFO">${id} = 688de92af3ca3894b92d88ed</msg>
+<var>${id}</var>
+<arg>${COLL_PRODUCTS}</arg>
+<arg>${produit}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.657357" elapsed="0.008644"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.666556" level="INFO">Argument types are:
+&lt;class 'bson.objectid.ObjectId'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${id}</arg>
+<arg>None</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.666556" elapsed="0.000518"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.648155" elapsed="0.019458"/>
+</test>
+<test id="s1-s2-t2" name="Insérer un produit sans prix" line="17">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.669789" elapsed="0.004372"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.675741" elapsed="0.000569"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.677939" level="INFO">${produit} = {'title': 'No Price'}</msg>
+<var>${produit}</var>
+<arg>title=No Price</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.677395" elapsed="0.000544"/>
+</kw>
+<kw name="Insert Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.685082" level="INFO">${id} = 688de92af3ca3894b92d88ef</msg>
+<var>${id}</var>
+<arg>${COLL_PRODUCTS}</arg>
+<arg>${produit}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.679603" elapsed="0.005479"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.686216" level="INFO">Argument types are:
+&lt;class 'bson.objectid.ObjectId'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${id}</arg>
+<arg>None</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.685626" elapsed="0.000590"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.668718" elapsed="0.018016"/>
+</test>
+<test id="s1-s2-t3" name="Lire un produit existant" line="24">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.691321" elapsed="0.005685"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.697556" elapsed="0.000545"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.699190" level="INFO">${recherche} = {'title': 'Fjallraven Backpack'}</msg>
+<var>${recherche}</var>
+<arg>title=Fjallraven Backpack</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.698657" elapsed="0.000533"/>
+</kw>
+<kw name="Find One Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.717561" level="INFO">${résultat} = {'_id': ObjectId('688de92af3ca3894b92d88ed'), 'title': 'Fjallraven Backpack', 'price': '109.95', 'category': "men's clothing"}</msg>
+<var>${résultat}</var>
+<arg>${COLL_PRODUCTS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.699722" elapsed="0.017839"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.718633" level="INFO">Argument types are:
+&lt;class 'dict'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${résultat}</arg>
+<arg>None</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.718100" elapsed="0.000533"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.688392" elapsed="0.030783"/>
+</test>
+<test id="s1-s2-t4" name="Lire un produit inexistant" line="31">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.722017" elapsed="0.007228"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.729785" elapsed="0.000544"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.731977" level="INFO">${recherche} = {'title': 'DOES_NOT_EXIST'}</msg>
+<var>${recherche}</var>
+<arg>title=DOES_NOT_EXIST</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.730894" elapsed="0.001083"/>
+</kw>
+<kw name="Find One Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.743998" level="INFO">${résultat} = None</msg>
+<var>${résultat}</var>
+<arg>${COLL_PRODUCTS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.732522" elapsed="0.011476"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${résultat}</arg>
+<arg>${NONE}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.744544" elapsed="0.001086"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.720905" elapsed="0.025270"/>
+</test>
+<test id="s1-s2-t5" name="Mettre à jour le prix d’un produit" line="38">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.749010" elapsed="0.006274"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.757029" elapsed="0.001195"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.760038" level="INFO">${recherche} = {'title': 'Fjallraven Backpack'}</msg>
+<var>${recherche}</var>
+<arg>title=Fjallraven Backpack</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.759515" elapsed="0.000523"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.761198" level="INFO">${mise_a_jour} = {'price': '99.99'}</msg>
+<var>${mise_a_jour}</var>
+<arg>price=99.99</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.760660" elapsed="0.000538"/>
+</kw>
+<kw name="Update Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.767695" level="INFO">${modifiés} = 1</msg>
+<var>${modifiés}</var>
+<arg>${COLL_PRODUCTS}</arg>
+<arg>${recherche}</arg>
+<arg>${mise_a_jour}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.761733" elapsed="0.005962"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.768812" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${modifiés}</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.768274" elapsed="0.000538"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.747813" elapsed="0.021552"/>
+</test>
+<test id="s1-s2-t6" name="Mettre à jour un produit inexistant" line="46">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.772461" elapsed="0.005316"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.778318" elapsed="0.000540"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.779396" level="INFO">${recherche} = {'title': 'Invalid Product'}</msg>
+<var>${recherche}</var>
+<arg>title=Invalid Product</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.779396" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.780432" level="INFO">${mise_a_jour} = {'price': '49.99'}</msg>
+<var>${mise_a_jour}</var>
+<arg>price=49.99</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.780432" elapsed="0.000000"/>
+</kw>
+<kw name="Update Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.786776" level="INFO">${modifiés} = 0</msg>
+<var>${modifiés}</var>
+<arg>${COLL_PRODUCTS}</arg>
+<arg>${recherche}</arg>
+<arg>${mise_a_jour}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.781495" elapsed="0.005281"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.787843" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${modifiés}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.786776" elapsed="0.001067"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.770437" elapsed="0.017406"/>
+</test>
+<test id="s1-s2-t7" name="Supprimer un produit existant" line="54">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.790648" elapsed="0.004066"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.796221" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.796725" level="INFO">${recherche} = {'title': 'Fjallraven Backpack'}</msg>
+<var>${recherche}</var>
+<arg>title=Fjallraven Backpack</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.796725" elapsed="0.000000"/>
+</kw>
+<kw name="Delete Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.802536" level="INFO">${supprimés} = 1</msg>
+<var>${supprimés}</var>
+<arg>${COLL_PRODUCTS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.797791" elapsed="0.005755"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.804149" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${supprimés}</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.804149" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.789135" elapsed="0.015014"/>
+</test>
+<test id="s1-s2-t8" name="Supprimer un produit inexistant" line="61">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.807224" elapsed="0.003532"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.811759" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.812755" level="INFO">${recherche} = {'title': 'NonExisting'}</msg>
+<var>${recherche}</var>
+<arg>title=NonExisting</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.812755" elapsed="0.000000"/>
+</kw>
+<kw name="Delete Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.819464" level="INFO">${supprimés} = 0</msg>
+<var>${supprimés}</var>
+<arg>${COLL_PRODUCTS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.812755" elapsed="0.006709"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.820854" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${supprimés}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.819464" elapsed="0.001390"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.805165" elapsed="0.015689"/>
+</test>
+<status status="PASS" start="2025-08-02T10:32:10.637115" elapsed="0.184854"/>
+</suite>
+<suite id="s1-s3" name="Test Users" source="C:\Users\ohkas\OneDrive\Bureau\ISI\M1GL\QA_TEST\Examen\qa-looma-2025\lab1\tests\test_users.robot">
+<test id="s1-s3-t1" name="Insérer Utilisateur Valide" line="7">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.831874" elapsed="0.004973"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.836847" elapsed="0.001193"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.838040" level="INFO">${geoloc} = {'lat': '-37.3159', 'long': '81.1496'}</msg>
+<var>${geoloc}</var>
+<arg>lat=-37.3159</arg>
+<arg>long=81.1496</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.838040" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.839123" level="INFO">${adresse} = {'city': 'kilcoole', 'street': '7835 new road', 'zipcode': '12926-3874', 'geolocation': {'lat': '-37.3159', 'long': '81.1496'}}</msg>
+<var>${adresse}</var>
+<arg>city=kilcoole</arg>
+<arg>street=7835 new road</arg>
+<arg>zipcode=12926-3874</arg>
+<arg>geolocation=${geoloc}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.839123" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.841655" level="INFO">${nom} = {'firstname': 'John', 'lastname': 'Doe'}</msg>
+<var>${nom}</var>
+<arg>firstname=John</arg>
+<arg>lastname=Doe</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.840635" elapsed="0.001020"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.843666" level="INFO">${doc} = {'email': 'john@gmail.com', 'username': 'johnd', 'password': 'hashedpassword', 'name': {'firstname': 'John', 'lastname': 'Doe'}, 'address': {'city': 'kilcoole', 'street': '7835 new road', 'zipcode': '...</msg>
+<var>${doc}</var>
+<arg>email=john@gmail.com</arg>
+<arg>username=johnd</arg>
+<arg>password=hashedpassword</arg>
+<arg>name=${nom}</arg>
+<arg>address=${adresse}</arg>
+<arg>phone=1-570-236-7033</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.842652" elapsed="0.001014"/>
+</kw>
+<kw name="Insert Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.850144" level="INFO">${id} = 688de92af3ca3894b92d88f7</msg>
+<var>${id}</var>
+<arg>${COLL_USERS}</arg>
+<arg>${doc}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.843666" elapsed="0.006478"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.850144" level="INFO">Argument types are:
+&lt;class 'bson.objectid.ObjectId'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${id}</arg>
+<arg>None</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.850144" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.831874" elapsed="0.019394"/>
+</test>
+<test id="s1-s3-t2" name="Lire Utilisateur Existant" line="17">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.852707" elapsed="0.006190"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.860411" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.861653" level="INFO">${recherche} = {'email': 'john@gmail.com'}</msg>
+<var>${recherche}</var>
+<arg>email=john@gmail.com</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.860411" elapsed="0.001242"/>
+</kw>
+<kw name="Find One Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.868773" level="INFO">${résultat} = {'_id': ObjectId('688de92af3ca3894b92d88f7'), 'email': 'john@gmail.com', 'username': 'johnd', 'password': 'hashedpassword', 'name': {'firstname': 'John', 'lastname': 'Doe'}, 'address': {'city': 'kilco...</msg>
+<var>${résultat}</var>
+<arg>${COLL_USERS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.861653" elapsed="0.007120"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.869803" level="INFO">Argument types are:
+&lt;class 'dict'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${résultat}</arg>
+<arg>None</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.869803" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.852707" elapsed="0.017096"/>
+</test>
+<test id="s1-s3-t3" name="Lire Utilisateur Inexistant" line="24">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.872323" elapsed="0.005833"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.878156" elapsed="0.000808"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.879469" level="INFO">${recherche} = {'email': 'doesnotexist@example.com'}</msg>
+<var>${recherche}</var>
+<arg>email=doesnotexist@example.com</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.878964" elapsed="0.000505"/>
+</kw>
+<kw name="Find One Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.895725" level="INFO">${résultat} = None</msg>
+<var>${résultat}</var>
+<arg>${COLL_USERS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.879469" elapsed="0.016256"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${résultat}</arg>
+<arg>${NONE}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.896722" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.870811" elapsed="0.025911"/>
+</test>
+<test id="s1-s3-t4" name="Mettre à Jour Téléphone Utilisateur" line="31">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.898918" elapsed="0.003178"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.902096" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.903287" level="INFO">${recherche} = {'email': 'john@gmail.com'}</msg>
+<var>${recherche}</var>
+<arg>email=john@gmail.com</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.902772" elapsed="0.000515"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.903287" level="INFO">${miseajour} = {'phone': '999-999-9999'}</msg>
+<var>${miseajour}</var>
+<arg>phone=999-999-9999</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.903287" elapsed="0.001409"/>
+</kw>
+<kw name="Update Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.920858" level="INFO">${compteur} = 1</msg>
+<var>${compteur}</var>
+<arg>${COLL_USERS}</arg>
+<arg>${recherche}</arg>
+<arg>${miseajour}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.904696" elapsed="0.016162"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.920858" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${compteur}</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.920858" elapsed="0.001147"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.897860" elapsed="0.024145"/>
+</test>
+<test id="s1-s3-t5" name="Mettre à Jour Utilisateur Inexistant" line="39">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.925131" elapsed="0.003616"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.929786" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.930793" level="INFO">${recherche} = {'email': 'unknown@example.com'}</msg>
+<var>${recherche}</var>
+<arg>email=unknown@example.com</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.930793" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.931809" level="INFO">${miseajour} = {'phone': '000-000-0000'}</msg>
+<var>${miseajour}</var>
+<arg>phone=000-000-0000</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.930793" elapsed="0.001016"/>
+</kw>
+<kw name="Update Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.938649" level="INFO">${compteur} = 0</msg>
+<var>${compteur}</var>
+<arg>${COLL_USERS}</arg>
+<arg>${recherche}</arg>
+<arg>${miseajour}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.932815" elapsed="0.006949"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.940775" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${compteur}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.939764" elapsed="0.001474"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.924010" elapsed="0.017228"/>
+</test>
+<test id="s1-s3-t6" name="Supprimer Utilisateur Existant" line="47">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.943749" elapsed="0.004133"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.949104" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.950112" level="INFO">${recherche} = {'email': 'john@gmail.com'}</msg>
+<var>${recherche}</var>
+<arg>email=john@gmail.com</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.950112" elapsed="0.000000"/>
+</kw>
+<kw name="Delete Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.960439" level="INFO">${compteur} = 1</msg>
+<var>${compteur}</var>
+<arg>${COLL_USERS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.951245" elapsed="0.009194"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.961447" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${compteur}</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.961447" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.943749" elapsed="0.017698"/>
+</test>
+<test id="s1-s3-t7" name="Supprimer Utilisateur Inexistant" line="54">
+<kw name="Connect To MongoDB" owner="MongoLibrary">
+<arg>${MONGO_URL}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.964952" elapsed="0.004327"/>
+</kw>
+<kw name="Set Database" owner="MongoLibrary">
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.969279" elapsed="0.001514"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.971797" level="INFO">${recherche} = {'email': 'nonexistent@example.com'}</msg>
+<var>${recherche}</var>
+<arg>email=nonexistent@example.com</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.970793" elapsed="0.001513"/>
+</kw>
+<kw name="Delete Document" owner="MongoLibrary">
+<msg time="2025-08-02T10:32:10.993454" level="INFO">${compteur} = 0</msg>
+<var>${compteur}</var>
+<arg>${COLL_USERS}</arg>
+<arg>${recherche}</arg>
+<status status="PASS" start="2025-08-02T10:32:10.973326" elapsed="0.020128"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-02T10:32:10.994490" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${compteur}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-02T10:32:10.994490" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2025-08-02T10:32:10.963918" elapsed="0.031573"/>
+</test>
+<status status="PASS" start="2025-08-02T10:32:10.825296" elapsed="0.171706"/>
+</suite>
+<status status="PASS" start="2025-08-02T10:32:09.755566" elapsed="1.243472"/>
+</suite>
+<statistics>
+<total>
+<stat pass="22" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="22" fail="0" skip="0">Tests</stat>
+<stat name="Test Carts" id="s1-s1" pass="7" fail="0" skip="0">Tests.Test Carts</stat>
+<stat name="Test Products" id="s1-s2" pass="8" fail="0" skip="0">Tests.Test Products</stat>
+<stat name="Test Users" id="s1-s3" pass="7" fail="0" skip="0">Tests.Test Users</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

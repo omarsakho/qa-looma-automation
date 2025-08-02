@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.12.4 on win32)" generated="2025-08-02T10:39:39.904722" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\ohkas\OneDrive\Bureau\ISI\M1GL\QA_TEST\Examen\qa-looma-2025\lab3\tests">
+<suite id="s1-s1" name="Ebay Api Tests" source="C:\Users\ohkas\OneDrive\Bureau\ISI\M1GL\QA_TEST\Examen\qa-looma-2025\lab3\tests\ebay_api_tests.robot">
+<test id="s1-s1-t1" name="Obtenir Commande - ID valide" line="7">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-02T10:39:41.208752" level="INFO">Creating Session using : alias=ebay, url=https://api.ebay.com, headers={'Authorization': 'Bearer v^1.1#i^1#r^0#p^3#I^3#f^0#t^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', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>ebay</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${HEADERS}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-02T10:39:41.208752" elapsed="0.001542"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-08-02T10:39:42.845819" level="INFO">GET Request : url=https://api.ebay.com/sell/fulfillment/v1/order/05-12345-67890 
+ path_url=/sell/fulfillment/v1/order/05-12345-67890 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer v^1.1#i^1#r^0#p^3#I^3#f^0#t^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', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2025-08-02T10:39:42.846340" level="INFO">GET Response : url=https://api.ebay.com/sell/fulfillment/v1/order/05-12345-67890 
+ status=401, reason=Unauthorized 
+ headers={'Connection': 'keep-alive', 'Content-Length': '254', 'x-xss-protection': '0', 'rlogid': 't6pithqauq%60fiiw%3F%3Ctowiugvpd%60jhs.022%602ea%3A%3D%3E*w%60ut70%2B3em%7Co-1986a5db2a1-0x234f', 'x-ebay-pop-id': 'UFES2-LVSAZ01-api', 'x-envoy-upstream-service-time': '15', 'server': 'ebay-proxy-server', 'x-content-type-options': 'nosniff', 'expires': '0', 'pragma': 'no-cache', 'content-type': 'application/json', 'x-ebay-client-tls-version': 'TLSv1.3', 'x-frame-options': 'DENY', 'cache-control': 'no-cache, no-store, max-age=0, must-revalidate', 'Accept-Ranges': 'bytes', 'Date': 'Sat, 02 Aug 2025 10:39:42 GMT', 'Via': '1.1 varnish', 'X-Served-By': 'cache-lis1490053-LIS, cache-lis1490053-LIS', 'X-Cache': 'MISS, MISS', 'X-Cache-Hits': '0, 0', 'X-Timer': 'S1754131182.809305,VS0,VE528', 'x-CDN': 'Fastly', 'Strict-Transport-Security': 'max-age=31557600'} 
+ body={
+  "errors": [
+    {
+      "errorId": 1001,
+      "domain": "OAuth",
+      "category": "REQUEST",
+      "message": "Invalid access token",
+      "longMessage": "Invalid access token. Check the value of the Authorization HTTP request header."
+    }
+  ]
+} 
+ </msg>
+<msg time="2025-08-02T10:39:42.847420" level="INFO">C:\Python312\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api.ebay.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-02T10:39:42.847420" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://api.ebay.com/sell/fulfillment/v1/order/05-12345-67890</msg>
+<var>${response}</var>
+<var>${json}</var>
+<arg>ebay</arg>
+<arg>/sell/fulfillment/v1/order/${ORDER_ID}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-08-02T10:39:41.210814" elapsed="1.645575">HTTPError: 401 Client Error: Unauthorized for url: https://api.ebay.com/sell/fulfillment/v1/order/05-12345-67890</status>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="NOT RUN" start="2025-08-02T10:39:42.857913" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${json}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-02T10:39:42.858926" elapsed="0.000000"/>
+</kw>
+<doc>Vérifie que l'API retourne une commande existante.</doc>
+<status status="FAIL" start="2025-08-02T10:39:41.207740" elapsed="1.652987">HTTPError: 401 Client Error: Unauthorized for url: https://api.ebay.com/sell/fulfillment/v1/order/05-12345-67890</status>
+</test>
+<test id="s1-s1-t2" name="Obtenir Commandes - Token valide" line="14">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-02T10:39:42.870494" level="INFO">Creating Session using : alias=ebay, url=https://api.ebay.com, headers={'Authorization': 'Bearer v^1.1#i^1#r^0#p^3#I^3#f^0#t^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', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>ebay</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${HEADERS}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-02T10:39:42.868972" elapsed="0.002973"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-08-02T10:39:44.183929" level="INFO">GET Request : url=https://api.ebay.com/sell/fulfillment/v1/order 
+ path_url=/sell/fulfillment/v1/order 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer v^1.1#i^1#r^0#p^3#I^3#f^0#t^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', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2025-08-02T10:39:44.184925" level="INFO">GET Response : url=https://api.ebay.com/sell/fulfillment/v1/order 
+ status=401, reason=Unauthorized 
+ headers={'Connection': 'keep-alive', 'Content-Length': '254', 'x-xss-protection': '0', 'rlogid': 't6pithqauq%60fiiw%3F%3Ctowiugvpd%60jhs.022%602ea%3A%3D%3E*w%60ut222*%3Bwm3%7B-1986a5db7c6-0x2334', 'x-ebay-pop-id': 'UFES2-LVSAZ01-api', 'x-envoy-upstream-service-time': '26', 'server': 'ebay-proxy-server', 'x-content-type-options': 'nosniff', 'expires': '0', 'pragma': 'no-cache', 'content-type': 'application/json', 'x-ebay-client-tls-version': 'TLSv1.3', 'x-frame-options': 'DENY', 'cache-control': 'no-cache, no-store, max-age=0, must-revalidate', 'Accept-Ranges': 'bytes', 'Date': 'Sat, 02 Aug 2025 10:39:43 GMT', 'Via': '1.1 varnish', 'X-Served-By': 'cache-lis1490047-LIS, cache-lis1490047-LIS', 'X-Cache': 'MISS, MISS', 'X-Cache-Hits': '0, 0', 'X-Timer': 'S1754131183.124991,VS0,VE528', 'x-CDN': 'Fastly', 'Strict-Transport-Security': 'max-age=31557600'} 
+ body={
+  "errors": [
+    {
+      "errorId": 1001,
+      "domain": "OAuth",
+      "category": "REQUEST",
+      "message": "Invalid access token",
+      "longMessage": "Invalid access token. Check the value of the Authorization HTTP request header."
+    }
+  ]
+} 
+ </msg>
+<msg time="2025-08-02T10:39:44.184925" level="INFO">C:\Python312\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api.ebay.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-02T10:39:44.186450" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://api.ebay.com/sell/fulfillment/v1/order</msg>
+<var>${response}</var>
+<var>${json}</var>
+<arg>ebay</arg>
+<arg>/sell/fulfillment/v1/order</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-08-02T10:39:42.872736" elapsed="1.314760">HTTPError: 401 Client Error: Unauthorized for url: https://api.ebay.com/sell/fulfillment/v1/order</status>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="NOT RUN" start="2025-08-02T10:39:44.188762" elapsed="0.001084"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${json}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-02T10:39:44.189846" elapsed="0.000986"/>
+</kw>
+<doc>Vérifie que toutes les commandes sont récupérées avec un token valide.</doc>
+<status status="FAIL" start="2025-08-02T10:39:42.863742" elapsed="1.327090">HTTPError: 401 Client Error: Unauthorized for url: https://api.ebay.com/sell/fulfillment/v1/order</status>
+</test>
+<status status="FAIL" start="2025-08-02T10:39:39.990773" elapsed="4.205561"/>
+</suite>
+<status status="FAIL" start="2025-08-02T10:39:39.907741" elapsed="4.294404"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="0" fail="2" skip="0">Tests</stat>
+<stat name="Ebay Api Tests" id="s1-s1" pass="0" fail="2" skip="0">Tests.Ebay Api Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
